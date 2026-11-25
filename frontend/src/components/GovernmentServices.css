@@ -1,106 +1,317 @@
 .government-services {
   min-height: 100vh;
-  padding: 40px 6%;
-  background: #f4f7fc;
+  padding: 0 3% 35px;
+  background: #f4f8f8;
+  color: #263b35;
   font-family: Arial, sans-serif;
-  color: #243047;
 }
 
-.services-header {
-  text-align: center;
-  margin-bottom: 35px;
+/* INTRODUCTION */
+
+.schemes-intro {
+  margin-bottom: 25px;
 }
 
-.services-header h1 {
-  color: #173b70;
-  font-size: 32px;
-  margin-bottom: 10px;
+.schemes-intro .go-back-button {
+  margin-bottom: 25px;
 }
 
-.services-header p {
-  color: #64748b;
+.schemes-eyebrow {
+  color: #2f7653;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
-.services-controls {
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-  margin-bottom: 30px;
+.schemes-intro h1 {
+  color: #174c38;
+  font-size: 34px;
+  margin: 8px 0;
 }
 
-.services-controls input,
-.services-controls select {
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 15px;
-  background: white;
-}
-
-.services-controls input {
-  width: 55%;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 22px;
-}
-
-.service-card {
-  background: white;
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-}
-
-.service-card span {
-  color: #2563eb;
-  font-size: 13px;
-}
-
-.service-card h2 {
-  color: #173b70;
-  font-size: 20px;
-}
-
-.service-card p {
+.schemes-intro > p:last-child {
+  color: #647873;
   line-height: 1.6;
-  color: #64748b;
 }
 
-.service-card button {
-  background: #1d4ed8;
-  color: white;
+/* SEARCH */
+
+.schemes-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #dce8e3;
+  border-radius: 12px;
+  padding: 0 18px;
+  height: 55px;
+  margin-bottom: 28px;
+  box-shadow: 0 3px 12px rgba(23, 76, 56, 0.04);
+}
+
+.schemes-search span {
+  font-size: 25px;
+  color: #2f7653;
+}
+
+.schemes-search input {
+  flex: 1;
+  min-width: 0;
   border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: #263b35;
+}
+
+/* TWO-COLUMN LAYOUT */
+
+.schemes-layout {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* LEFT FILTER PANEL */
+
+.schemes-filter-panel {
+  background: #ffffff;
+  padding: 22px;
+  border: 1px solid #e0eae5;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(23, 76, 56, 0.05);
+  position: sticky;
+  top: 95px;
+}
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.filter-heading h2 {
+  color: #174c38;
+  font-size: 19px;
+  margin: 0;
+}
+
+.filter-heading button {
+  border: none;
+  background: transparent;
+  color: #2f7653;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.service-card button:hover {
-  background: #173b70;
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 21px;
 }
 
-.service-details {
-  background: white;
-  padding: 25px;
-  margin-top: 30px;
+.filter-group label {
+  color: #304b40;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.filter-group select {
+  width: 100%;
+  padding: 11px 10px;
+  border: 1px solid #d9e5df;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #405765;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.filter-group select:focus {
+  border-color: #2f7653;
+  box-shadow: 0 0 0 3px rgba(47, 118, 83, 0.1);
+}
+
+.filter-group select:disabled {
+  background: #f1f4f2;
+  cursor: not-allowed;
+}
+
+.filter-group small {
+  color: #82918b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* RESULTS */
+
+.schemes-results {
+  min-width: 0;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.results-heading h2 {
+  color: #174c38;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.results-heading p {
+  color: #75857e;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* SCHEME CARDS */
+
+.schemes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.scheme-card {
+  background: #ffffff;
+  border: 1px solid #e1ebe5;
+  border-radius: 13px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(23, 76, 56, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.scheme-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(23, 76, 56, 0.09);
+}
+
+.scheme-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.scheme-category,
+.scheme-level {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.scheme-category {
+  background: #e8f3ed;
+  color: #246344;
+}
+
+.scheme-level {
+  background: #eaf4f8;
+  color: #32657a;
+}
+
+.scheme-card h3 {
+  color: #174c38;
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 11px;
+}
+
+.scheme-card p {
+  color: #687b73;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+.scheme-card > button,
+.schemes-message button {
+  border: none;
+  border-radius: 7px;
+  background: #174c38;
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.scheme-card > button:hover,
+.schemes-message button:hover {
+  background: #2f7653;
+}
+
+/* LOADING, ERROR AND EMPTY STATES */
+
+.schemes-message {
+  background: #ffffff;
+  border: 1px solid #e1ebe5;
   border-radius: 12px;
-  line-height: 1.8;
-}
-
-.error-message {
-  color: red;
+  padding: 35px 22px;
   text-align: center;
+  color: #687b73;
 }
 
-@media (max-width: 600px) {
-  .services-controls {
-    flex-direction: column;
+.schemes-message h3 {
+  color: #174c38;
+  margin-top: 0;
+}
+
+.schemes-message p {
+  line-height: 1.6;
+}
+
+.schemes-error {
+  border-color: #f0d2d2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .schemes-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 18px;
   }
 
-  .services-controls input {
-    width: auto;
+  .schemes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .government-services {
+    padding: 25px 5%;
+  }
+
+  .schemes-intro h1 {
+    font-size: 27px;
+  }
+
+  .schemes-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .schemes-filter-panel {
+    position: static;
+  }
+
+  .schemes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schemes-search {
+    height: 50px;
   }
 }

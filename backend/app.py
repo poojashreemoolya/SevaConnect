@@ -6,6 +6,7 @@ from database.db import initialize_database
 from routes.services import services_bp
 from routes.offices import offices_bp
 from routes.announcements import announcements_bp
+from routes.schemes import schemes_bp
 
 
 # Create Flask application
@@ -16,6 +17,7 @@ CORS(app)
 app.register_blueprint(services_bp)
 app.register_blueprint(offices_bp)
 app.register_blueprint(announcements_bp)
+app.register_blueprint(schemes_bp)
 
 
 # Initialize SQLite database

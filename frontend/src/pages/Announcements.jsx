@@ -1,7 +1,7 @@
 
 import "./LocalInfo.css";
 import { useEffect, useState } from "react";
-import { getAnnouncements } from "../services/announcementAPI";
+import { getAnnouncements } from "../services/api";
 
 function Announcements() {
   const [announcements, setAnnouncements] = useState([]);

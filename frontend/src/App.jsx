@@ -1,71 +1,217 @@
+﻿
+import Hero17 from './components/ui/hero-17.jsx'
+import Navbar from './components/Navbar'
+import { BorderTrail } from './components/core/border-trail'
+import TransitionPanelCard from './components/TransitionPanelCard'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { motion } from 'motion/react'
+
+import {
+  ArrowRight,
+  BookOpen,
+  GraduationCap,
+  House,
+  Search,
+  ShieldCheck,
+  MapPin,
+  FileCheck,
+  Sprout,
+  Landmark,
+  BriefcaseBusiness,
+  HeartPulse,
+  Scale,
+  Cpu,
+  Briefcase,
+  Trophy,
+  Bus,
+  Plane,
+  Droplets,
+  Baby,
+} from 'lucide-react'
+
 import './App.css'
 
+// NAVIGATION LINKS
+const navLinks = [
+  ['Home', '/'],
+  ['Explore Schemes', '/services'],
+  ['About Us', '/#about'],
+  ['Contact', '/#contact'],
+]
+
+// ALL 15 GOVERNMENT SCHEME CATEGORIES
 const categories = [
-  { icon: '📄', name: 'Certificates', description: 'Birth, income, caste and other certificates' },
-  { icon: '🎓', name: 'Scholarships', description: 'Explore education support and scholarships' },
-  { icon: '👵', name: 'Pensions', description: 'Learn about pension schemes and benefits' },
-  { icon: '🍚', name: 'Ration Card', description: 'Understand ration card services' },
-  { icon: '🏡', name: 'Land Records', description: 'Find information about land records' },
-  { icon: '🌾', name: 'Farmer Welfare', description: 'Discover schemes supporting farmers' },
+  {
+    title: 'Agriculture, Rural & Environment',
+    icon: Sprout,
+    count: 951,
+  },
+  {
+    title: 'Banking, Financial Services and Insurance',
+    icon: Landmark,
+    count: 357,
+  },
+  {
+    title: 'Business & Entrepreneurship',
+    icon: BriefcaseBusiness,
+    count: 833,
+  },
+  {
+    title: 'Education & Learning',
+    icon: GraduationCap,
+    count: 1192,
+  },
+  {
+    title: 'Health & Wellness',
+    icon: HeartPulse,
+    count: 298,
+  },
+  {
+    title: 'Housing & Shelter',
+    icon: House,
+    count: 146,
+  },
+  {
+    title: 'Public Safety, Law & Justice',
+    icon: Scale,
+    count: 35,
+  },
+  {
+    title: 'Science, IT & Communications',
+    icon: Cpu,
+    count: 145,
+  },
+  {
+    title: 'Skills & Employment',
+    icon: Briefcase,
+    count: 408,
+  },
+  {
+    title: 'Social welfare & Empowerment',
+    icon: ShieldCheck,
+    count: 1531,
+  },
+  {
+    title: 'Sports & Culture',
+    icon: Trophy,
+    count: 315,
+  },
+  {
+    title: 'Transport & Infrastructure',
+    icon: Bus,
+    count: 144,
+  },
+  {
+    title: 'Travel & Tourism',
+    icon: Plane,
+    count: 104,
+  },
+  {
+    title: 'Utility & Sanitation',
+    icon: Droplets,
+    count: 60,
+  },
+  {
+    title: 'Women and Child',
+    icon: Baby,
+    count: 483,
+  },
 ]
 
-const services = [
-  { name: 'Income Certificate', category: 'Certificates', description: 'Find guidance about income certificate services.' },
-  { name: 'Caste Certificate', category: 'Certificates', description: 'Learn where to find information about caste certificates.' },
-  { name: 'Scholarship Schemes', category: 'Scholarships', description: 'Explore information about educational assistance.' },
-  { name: 'Pension Schemes', category: 'Pensions', description: 'Discover information about pension benefits.' },
-  { name: 'Ration Card Services', category: 'Ration Card', description: 'Find guidance about ration card-related services.' },
-  { name: 'Land Records', category: 'Land Records', description: 'Learn where to access land record information.' },
-  { name: 'Farmer Welfare Schemes', category: 'Farmer Welfare', description: 'Explore information about farmer support schemes.' },
-]
-
-const taluks = [
-  'Mangaluru',
-  'Bantwal',
-  'Puttur',
-  'Sullia',
-  'Belthangady',
-  'Kadaba',
-  'Moodabidri',
-]
-
+// HOW IT WORKS
 const steps = [
-  { number: '01', title: 'Find a Service', description: 'Search for the government service you need.' },
-  { number: '02', title: 'Check Requirements', description: 'Understand eligibility and required documents.' },
-  { number: '03', title: 'Follow the Guidance', description: 'Read the available application instructions.' },
-  { number: '04', title: 'Visit Official Sources', description: 'Continue through the relevant official portal or office.' },
+  {
+    number: '01',
+    title: 'Explore Schemes',
+    description:
+      'Browse Central and State Government schemes based on your needs.',
+    icon: Search,
+  },
+  {
+    number: '02',
+    title: 'Understand Eligibility',
+    description:
+      'Read the eligibility conditions and required documents.',
+    icon: FileCheck,
+  },
+  {
+    number: '03',
+    title: 'Follow Official Guidance',
+    description:
+      'Find application instructions and continue through official sources.',
+    icon: BookOpen,
+  },
 ]
+
+// REUSABLE SCROLL REVEAL ANIMATION
+const revealSection = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: false, amount: 0.12 },
+  transition: {
+    duration: 0.8,
+    ease: [0.22, 1, 0.36, 1],
+  },
+}
+
+// HERO ENTRANCE ANIMATION
+const heroVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 1,
+      delay: 0.2,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+}
 
 function App() {
   const [search, setSearch] = useState('')
-  const [activeCategory, setActiveCategory] = useState('All')
-  const [selectedService, setSelectedService] = useState(null)
-  const [selectedTaluk, setSelectedTaluk] = useState('All')
-  const [menuOpen, setMenuOpen] = useState(false)
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false)
 
-  const filteredServices = services.filter((service) => {
-    const matchesSearch = `${service.name} ${service.category} ${service.description}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  const navigate = useNavigate()
+  const location = useLocation()
 
-    const matchesCategory =
-      activeCategory === 'All' || service.category === activeCategory
+  // HANDLE HOMEPAGE SECTION NAVIGATION
+  useEffect(() => {
+    if (location.pathname === '/' && !location.hash) {
+      window.scrollTo(0, 0)
+      return
+    }
 
-    return matchesSearch && matchesCategory
-  })
+    if (location.pathname === '/' && location.hash) {
+      const sectionId = location.hash.substring(1)
 
-  const navLinks = [
-    ['Home', 'home'],
-    ['Government Services', 'services'],
-    ['Local Offices', 'offices'],
-    ['Announcements', 'announcements'],
-    ['About Us', 'about'],
-    ['Contact', 'contact'],
-  ]
+      const timer = setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        })
+      }, 100)
 
+      return () => clearTimeout(timer)
+    }
+  }, [location.pathname, location.hash])
+
+  // HOMEPAGE SEARCH
+  function handleSearch(event) {
+    event.preventDefault()
+
+    const query = search.trim()
+
+    if (query) {
+      navigate(`/services?search=${encodeURIComponent(query)}`)
+    } else {
+      navigate('/services')
+    }
+  }
+
+  // FEEDBACK FORM
   function handleFeedbackSubmit(event) {
     event.preventDefault()
     setFeedbackSubmitted(true)
@@ -74,349 +220,349 @@ function App() {
 
   return (
     <div className="app">
-      {/* NAVIGATION */}
-      <header className="navbar">
-        <a className="brand" href="#home">
-          <span className="brand-icon">S</span>
-          <span>SevaConnect</span>
-        </a>
 
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
-        >
-          ☰
-        </button>
-
-        <nav className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
-          {navLinks.map(([label, id]) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-              {label}
-            </a>
-          ))}
-        </nav>
-      </header>
+      {/* REUSABLE NAVIGATION */}
+      <Navbar />
 
       <main>
-        {/* HOME / HERO */}
-        <section className="hero-section" id="home">
-          <p className="hero-tag">YOUR GUIDE TO GOVERNMENT SERVICES</p>
 
-          <h1>
-            Government Services,
-            <br />
-            <span>Made Simpler.</span>
-          </h1>
-
-          <p className="hero-description">
-            Find government schemes, understand application procedures and
-            discover local public offices across Dakshina Kannada – all in one place.
-          </p>
-
-          <div className="search-box">
-            <span>🔍</span>
-            <input
-              type="text"
-              placeholder="Search income certificate, pension, scholarship..."
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value)
-                document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
-              }}
-              aria-label="Search government services"
-            />
-          </div>
-
-          <div className="hero-buttons">
-            <a className="primary-button" href="#services">Explore Services →</a>
-            <a className="secondary-button" href="#offices">Browse Local Offices</a>
-          </div>
-
-          <div className="hero-note">
-            <span>📍</span> Focused on Dakshina Kannada, Karnataka
-          </div>
-        </section>
+        {/* HERO */}
+        <motion.div
+          variants={heroVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <Hero17 />
+        </motion.div>
 
         {/* CATEGORIES */}
-        <section className="services-section" id="services">
-          <div className="section-heading">
-            <p className="section-tag">EXPLORE AND DISCOVER</p>
-            <h2>Government Services</h2>
-            <p>Find guidance for the services that matter to you.</p>
-          </div>
+        <motion.section
+          className="sc-category-section"
+          id="categories"
+          {...revealSection}
+        >
+          <div className="sc-section-heading">
+            <p className="section-tag">EXPLORE BY CATEGORY</p>
 
-          <div className="category-grid">
-            {categories.map((category) => (
-              <button
-                className={`category-card ${activeCategory === category.name ? 'selected-card' : ''}`}
-                key={category.name}
-                onClick={() =>
-                  setActiveCategory(
-                    activeCategory === category.name ? 'All' : category.name
-                  )
-                }
-              >
-                <div className="category-icon">{category.icon}</div>
-                <h3>{category.name}</h3>
-                <p>{category.description}</p>
-                <span>Explore information →</span>
-              </button>
-            ))}
-          </div>
+            <h2>Explore Government Schemes</h2>
 
-          {/* POPULAR SERVICES */}
-          <div className="popular-services">
-            <div className="section-heading">
-              <p className="section-tag">SERVICE DIRECTORY</p>
-              <h2>Popular Government Services</h2>
-              <p>Search and explore available service information.</p>
-            </div>
-
-            <div className="filter-row">
-              <button
-                className={activeCategory === 'All' ? 'filter-active' : 'filter-button'}
-                onClick={() => setActiveCategory('All')}
-              >
-                All Services
-              </button>
-              {categories.map((category) => (
-                <button
-                  key={category.name}
-                  className={activeCategory === category.name ? 'filter-active' : 'filter-button'}
-                  onClick={() => setActiveCategory(category.name)}
-                >
-                  {category.name}
-                </button>
-              ))}
-            </div>
-
-            <div className="service-grid">
-              {filteredServices.length > 0 ? (
-                filteredServices.map((service) => (
-                  <article className="service-card" key={service.name}>
-                    <span className="service-category">{service.category}</span>
-                    <h3>{service.name}</h3>
-                    <p>{service.description}</p>
-                    <button
-                      className="text-button"
-                      onClick={() => setSelectedService(
-                        selectedService?.name === service.name ? null : service
-                      )}
-                    >
-                      {selectedService?.name === service.name ? 'Close Details ↑' : 'View Details →'}
-                    </button>
-                  </article>
-                ))
-              ) : (
-                <p className="no-results">
-                  No matching services found. Try another keyword or category.
-                </p>
-              )}
-            </div>
-
-            {selectedService && (
-              <div className="service-details">
-                <h3>{selectedService.name}</h3>
-                <p>{selectedService.description}</p>
-                <p><strong>Category:</strong> {selectedService.category}</p>
-                <p><strong>Eligibility:</strong> Information not available.</p>
-                <p><strong>Required documents:</strong> Information not available.</p>
-                <p><strong>Application procedure:</strong> Information not available.</p>
-                <p><strong>Responsible department:</strong> Information not available.</p>
-                <p><strong>Official application link:</strong> Not yet verified.</p>
-                <p className="demo-note">
-                  This is a sample service listing. Details must be verified
-                  against official government sources before publication.
-                </p>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* HOW IT WORKS */}
-        <section className="how-section" id="how-it-works">
-          <div className="section-heading">
-            <p className="section-tag">SIMPLE AND CONVENIENT</p>
-            <h2>How SevaConnect Works</h2>
-            <p>Four simple steps to find the information you need.</p>
-          </div>
-
-          <div className="steps-grid">
-            {steps.map((step) => (
-              <article className="step-card" key={step.number}>
-                <span className="step-number">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* LOCAL OFFICES */}
-        <section className="offices-section" id="offices">
-          <div className="section-heading">
-            <p className="section-tag">CONNECT WITH LOCAL ADMINISTRATION</p>
-            <h2>Local Government Offices</h2>
-            <p>Explore the seven taluks of Dakshina Kannada district.</p>
-          </div>
-
-          <div className="office-filter">
-            <label htmlFor="taluk-filter">Choose a Taluk:</label>
-            <select
-              id="taluk-filter"
-              value={selectedTaluk}
-              onChange={(event) => setSelectedTaluk(event.target.value)}
-            >
-              <option value="All">All Taluks</option>
-              {taluks.map((taluk) => (
-                <option value={taluk} key={taluk}>{taluk}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="office-grid">
-            {taluks
-              .filter((taluk) => selectedTaluk === 'All' || selectedTaluk === taluk)
-              .map((taluk) => (
-                <article className="office-card" key={taluk}>
-                  <div className="office-icon">🏢</div>
-                  <h3>{taluk} Taluk</h3>
-                  <p>Government office directory</p>
-                  <p className="office-unavailable">
-                    Office addresses, contact numbers and service details
-                    are being verified.
-                  </p>
-                </article>
-              ))}
-          </div>
-        </section>
-
-        {/* ANNOUNCEMENTS */}
-        <section className="announcements-section" id="announcements">
-          <div className="section-heading">
-            <p className="section-tag">STAY INFORMED</p>
-            <h2>Latest Announcements</h2>
-            <p>Updates and public notices from official sources.</p>
-          </div>
-
-          <div className="announcement-empty">
-            <span>📢</span>
-            <h3>No verified announcements available yet</h3>
             <p>
-              Official announcements will be displayed here after their
-              source and publication details have been verified.
+              Discover government schemes across different sectors
+              and find opportunities relevant to you.
             </p>
           </div>
-        </section>
 
-        {/* WHY CHOOSE US */}
-        <section className="why-section">
-          <div className="section-heading">
+          <div className="sc-category-grid">
+            {categories.map((category, index) => {
+              const Icon = category.icon
+
+              return (
+                <motion.div
+                  key={category.title}
+                  className="sc-category-card"
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: index * 0.05,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <Link
+                    className="sc-category-link"
+                    to={`/services?category=${encodeURIComponent(category.title)}`}
+                  >
+                    <div className="sc-category-icon">
+                      <Icon size={30} strokeWidth={1.8} />
+                    </div>
+
+                    <h3>{category.title}</h3>
+                  </Link>
+                </motion.div>
+              )
+            })}
+          </div>
+        </motion.section>
+
+        
+        {/* HOW IT WORKS */}
+        <motion.section
+          className="sc-how-section"
+          id="how-it-works"
+          {...revealSection}
+        >
+          <div className="sc-section-heading">
+            <p className="section-tag">A SIMPLE PROCESS</p>
+            <h2>How SevaConnect Works</h2>
+            <p>
+              Finding information about government schemes
+              doesn't have to be complicated.
+            </p>
+          </div>
+
+          <TransitionPanelCard
+            label="HOW IT WORKS"
+            items={[
+              {
+                icon: Search,
+                title: 'Explore Schemes',
+                description:
+                  'Browse Central and State Government schemes based on your needs and interests.',
+              },
+              {
+                icon: FileCheck,
+                title: 'Understand Eligibility',
+                description:
+                  'Read the eligibility conditions, required documents and other important requirements.',
+              },
+              {
+                icon: BookOpen,
+                title: 'Follow Official Guidance',
+                description:
+                  'Find application instructions and continue through the relevant official government sources.',
+              },
+            ]}
+          />
+        </motion.section>
+
+
+        {/* INFORMATION BANNER */}
+        <motion.section
+          className="sc-guidance-section"
+          {...revealSection}
+        >
+          <div className="sc-guidance-icon">
+            <BookOpen size={32} />
+          </div>
+
+          <div>
+            <p className="section-tag">KNOW BEFORE YOU APPLY</p>
+            <h2>Understand the requirements first.</h2>
+            <p>
+              Check scheme eligibility, documents and application instructions
+              before visiting the relevant government department or portal.
+            </p>
+          </div>
+
+          <Link to="/services" className="sc-guidance-button">
+            Browse Schemes <ArrowRight size={17} />
+          </Link>
+        </motion.section>
+
+        
+        {/* WHY SEVACONNECT */}
+        <motion.section
+          className="sc-why-section"
+          {...revealSection}
+        >
+          <div className="sc-section-heading">
             <p className="section-tag">WHY SEVACONNECT?</p>
-            <h2>Information That Brings People Closer to Services</h2>
+            <h2>Public Information, Made More Accessible.</h2>
+            <p>
+              Discover how SevaConnect makes government scheme
+              information easier to explore and understand.
+            </p>
           </div>
 
-          <div className="why-grid">
-            <article><span>🔎</span><h3>Easy Access</h3><p>Find useful public-service information in one place.</p></article>
-            <article><span>📍</span><h3>District Focused</h3><p>Information organised around Dakshina Kannada.</p></article>
-            <article><span>📘</span><h3>Clear Guidance</h3><p>Understand where to find service procedures and requirements.</p></article>
-            <article><span>🔗</span><h3>Official Sources</h3><p>Guidance to verified government resources when available.</p></article>
-          </div>
-        </section>
+          <TransitionPanelCard
+            label="WHY CHOOSE US"
+            items={[
+              {
+                icon: Search,
+                title: 'Easy Discovery',
+                description:
+                  'Find scheme information without searching through multiple websites. Explore relevant opportunities in one convenient platform.',
+              },
+              {
+                icon: MapPin,
+                title: 'Pan-India Coverage',
+                description:
+                  'Discover Central Government schemes and State Government programmes from across India.',
+              },
+              {
+                icon: FileCheck,
+                title: 'Clear Requirements',
+                description:
+                  'Understand eligibility conditions, required documents and important scheme details before proceeding.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Official Guidance',
+                description:
+                  'Find links and instructions to continue through the relevant official government sources.',
+              },
+            ]}
+          />
+        </motion.section>
 
+
+        
         {/* ABOUT */}
-        <section className="about-section" id="about">
-          <p className="section-tag">ABOUT OUR PROJECT</p>
-          <h2>Government Information, Made Simpler.</h2>
-          <p>
-            SevaConnect is a public-service information portal designed to
-            help citizens of Dakshina Kannada discover government schemes,
-            understand public services and find relevant local offices.
-          </p>
-          <p>
-            The project aims to make public information easier to discover
-            through a simple, accessible and district-focused website.
-          </p>
-          <div className="disclaimer">
-            <strong>Important Disclaimer:</strong> SevaConnect is an independent
-            information and guidance portal, not an official government website.
-            It does not accept applications, issue certificates, approve benefits,
-            process payments or replace official government portals. Always
-            confirm information with the relevant government department.
-          </div>
-        </section>
+        <motion.section
+          className="sc-about-section"
+          id="about"
+          {...revealSection}
+        >
+          <div className="sc-about-card">
+            <BorderTrail size={450} />
 
-        {/* CONTACT / FEEDBACK */}
-        <section className="contact-section" id="contact">
-          <div className="section-heading">
+            <div className="sc-about-content">
+              <p className="section-tag">ABOUT SEVACONNECT</p>
+
+              <h2>
+                Simplifying Access to Government Schemes.
+              </h2>
+
+              <p>
+                SevaConnect is an independent information platform that
+                helps citizens across India discover Central and State
+                Government schemes, understand eligibility criteria and
+                find guidance on how and where to apply.
+              </p>
+
+              <p>
+                From education and scholarships to agriculture, housing
+                and welfare, we bring essential public information
+                together in one accessible platform.
+              </p>
+
+              <div className="sc-disclaimer">
+                <ShieldCheck size={22} />
+                <p>
+                  <strong>Important Notice:</strong> SevaConnect is not
+                  an official government website. It does not process
+                  applications or provide government services. Always
+                  verify information through official government portals.
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+
+        {/* CONTACT */}
+        <motion.section
+          className="sc-contact-section"
+          id="contact"
+          {...revealSection}
+        >
+          <div className="sc-section-heading">
             <p className="section-tag">GET IN TOUCH</p>
-            <h2>Contact & Feedback</h2>
-            <p>Share your suggestions to help improve SevaConnect.</p>
+            <h2>We'd Like to Hear From You.</h2>
+            <p>
+              Have a suggestion or found something that needs improvement?
+              Share your feedback.
+            </p>
           </div>
 
-          <form className="feedback-form" onSubmit={handleFeedbackSubmit}>
+          <motion.form
+            className="feedback-form"
+            onSubmit={handleFeedbackSubmit}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.7 }}
+          >
             <label htmlFor="feedback-name">Name</label>
-            <input id="feedback-name" name="name" type="text" placeholder="Enter your name" required />
+            <input
+              id="feedback-name"
+              name="name"
+              type="text"
+              placeholder="Enter your name"
+              required
+            />
 
             <label htmlFor="feedback-email">Email</label>
-            <input id="feedback-email" name="email" type="email" placeholder="Enter your email" required />
+            <input
+              id="feedback-email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              required
+            />
 
-            <label htmlFor="feedback-subject">Subject</label>
-            <input id="feedback-subject" name="subject" type="text" placeholder="Enter subject" required />
+            <label htmlFor="feedback-message">Your feedback</label>
+            <textarea
+              id="feedback-message"
+              name="message"
+              rows="4"
+              placeholder="Write your suggestions..."
+              required
+            />
 
-            <label htmlFor="feedback-message">Message</label>
-            <textarea id="feedback-message" name="message" rows="5" placeholder="Write your message..." required />
-
-            <button className="primary-button" type="submit">Submit Feedback</button>
+            <button className="primary-button" type="submit">
+              Submit Feedback <ArrowRight size={16} />
+            </button>
 
             {feedbackSubmitted && (
               <p className="success-message">
-                Thank you! This is a demo form. Your feedback has not been
-                sent or stored.
+                Thank you! This is a demo form. Your feedback has not been sent or stored.
               </p>
             )}
 
             <p className="demo-note">
               Demo only: this form does not currently send or store messages.
             </p>
-          </form>
-        </section>
+          </motion.form>
+        </motion.section>
+
       </main>
 
       {/* FOOTER */}
-      <footer className="footer">
-        <div className="footer-content">
+      <motion.footer
+        className="sc-footer"
+        initial={{ opacity: 0, y: 35 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.1 }}
+        transition={{
+          duration: 0.8,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        <div className="sc-footer-content">
           <div>
-            <a className="brand footer-brand" href="#home">
+            <Link className="brand footer-brand" to="/">
               <span className="brand-icon">S</span>
               <span>SevaConnect</span>
-            </a>
-            <p>Bringing Government Services Closer to Every Citizen.</p>
-            <p>Public-service information for Dakshina Kannada.</p>
+            </Link>
+
+            <p>
+              Helping citizens across India discover government schemes
+              and public-service information.
+            </p>
+
+            <p className="sc-footer-location">
+              <MapPin size={15} /> Serving Citizens Across India
+            </p>
           </div>
 
           <div>
             <h3>Quick Links</h3>
-            {navLinks.map(([label, id]) => (
-              <a href={`#${id}`} key={id}>{label}</a>
+            {navLinks.map(([label, path]) => (
+              <Link to={path} key={label}>
+                {label}
+              </Link>
             ))}
           </div>
 
           <div>
-            <h3>Service Categories</h3>
-            {categories.map((category) => (
-              <a href="#services" key={category.name}>{category.name}</a>
-            ))}
+            <h3>Explore</h3>
+            <Link to="/services">All Schemes & Services</Link>
+            <Link to="/services?search=scholarship">Scholarships</Link>
+            <Link to="/services?search=pension">Pension Schemes</Link>
           </div>
         </div>
 
-        <p className="footer-disclaimer">
+        <p className="sc-footer-disclaimer">
           Independent information portal. Not an official government website.
         </p>
-        <p>© 2026 SevaConnect. Bringing services closer to citizens.</p>
-      </footer>
+
+        <p className="sc-copyright">
+          © 2026 SevaConnect. All rights reserved.
+        </p>
+      </motion.footer>
+
     </div>
   )
 }

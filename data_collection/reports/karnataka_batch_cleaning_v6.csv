@@ -1,0 +1,23 @@
+﻿scheme_name,benefits_count,eligibility_count,application_steps,documents_count,faq_count,warnings
+Airavata Scheme,11,7,6,9,5,
+Bhagyalaxmi Scheme,5,1,1,2,11,Exclusions heading not detected
+Direct Loans For Business Enterprise,3,1,4,2,7,Details heading not confidently detected
+Ganga Kalyana Scheme,4,6,5,3,5,Exclusions heading not detected
+Incentive For The Devadasi Children's Marriage,0,0,0,0,1,Exclusions heading not detected | Sources And References heading not detected | No benefits text extracted | No eligibility text extracted | No documents extracted | FAQ questions need manual review | No usable source reference extracted
+Incentive For The Simple Marriage,2,1,11,4,12,
+Incentive For The SC Widow Remarriage,2,1,6,3,9,Exclusions heading not detected
+Krushy Aranya Protsaha Yojane,6,1,4,2,13,
+Krushy Aranya Protsaha Yojane,4,1,4,1,12,
+Madilu Kit,8,1,7,3,8,
+Nekar Samman Yojana,1,1,1,3,6,Exclusions heading not detected
+Prabhuddha Overseas Scholarship,8,1,6,4,12,
+Prerana (Micro Credit Finance) Scheme,2,1,1,3,6,
+Samruddhi Scheme,3,4,13,3,5,
+Self Employment Scheme,1,1,1,2,14,
+Stipend To Law Graduates,2,1,6,4,10,Exclusions heading not detected
+Shrama Shakthi Scheme,2,1,4,3,11,
+Subsidy Scheme For Purchase Of Taxi / Goods Vehicle / Passenger Autorickshaw,37,1,0,0,1,Sources And References heading not detected | No documents extracted | FAQ questions need manual review | No usable source reference extracted
+Thayi Bhagya Scheme,5,1,1,4,6,
+Unnati Scheme,2,9,7,1,4,
+Udyogini Scheme,5,1,3,4,14,Exclusions heading not detected
+Vidyasiri-Food and Accommodation Scholarship Scheme,7,1,8,4,8,

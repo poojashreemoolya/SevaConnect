@@ -1,0 +1,244 @@
+﻿.scheme-directory {
+  min-height: 100vh;
+  padding: 20px 7% 35px;
+  color: #263b49;
+  background: #f5f9fc;
+}
+.scheme-directory-inner {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.scheme-directory-header {
+  max-width: 760px;
+  margin: 0 0 25px;
+}
+.scheme-eyebrow {
+  color: #2f7653;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.scheme-directory-header h1 {
+  margin: 10px 0;
+  color: #174c38;
+  font-size: clamp(30px, 4vw, 43px);
+}
+
+.scheme-directory-header > p:last-child {
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.scheme-verification-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 25px 0;
+  padding: 18px 20px;
+  border: 1px solid #eadfbd;
+  border-radius: 12px;
+  color: #66552d;
+  background: #fffaf0;
+}
+
+.scheme-verification-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.scheme-verification-notice p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.scheme-directory-controls {
+  display: flex;
+  gap: 15px;
+  margin: 28px 0;
+}
+
+.scheme-search-box,
+.scheme-state-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 15px;
+  border: 1px solid #dce9ef;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.scheme-search-box {
+  flex: 1;
+  color: #2f7653;
+}
+
+.scheme-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  color: #263b49;
+  background: transparent;
+  font-size: 14px;
+}
+
+.scheme-state-filter {
+  min-width: 210px;
+}
+
+.scheme-state-filter span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.scheme-state-filter select {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: #174c38;
+  background: transparent;
+  font-size: 13px;
+}
+
+.scheme-results-heading {
+  margin: 30px 0 18px;
+}
+
+.scheme-results-heading h2 {
+  margin: 0 0 5px;
+  color: #174c38;
+  font-size: 21px;
+}
+
+.scheme-results-heading p {
+  margin: 0;
+  color: #75857e;
+  font-size: 13px;
+}
+
+.scheme-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.directory-scheme-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 23px;
+  border: 1px solid #e1ebf0;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(23, 76, 56, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.directory-scheme-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 23px rgba(23, 76, 56, 0.08);
+}
+
+.directory-scheme-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.directory-scheme-state,
+.directory-pending-label {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.directory-scheme-state {
+  color: #32657a;
+  background: #eaf4f8;
+}
+
+.directory-pending-label {
+  color: #80621e;
+  background: #fff4d8;
+}
+
+.directory-scheme-card h3 {
+  margin: 0 0 10px;
+  color: #174c38;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.directory-scheme-description {
+  flex: 1;
+  margin: 0 0 20px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.directory-scheme-card button,
+.scheme-directory-message button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #174c38;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.directory-scheme-card button:hover,
+.scheme-directory-message button:hover {
+  background: #2f7653;
+}
+
+.scheme-directory-message {
+  padding: 35px 20px;
+  border: 1px solid #e1ebf0;
+  border-radius: 12px;
+  color: #64748b;
+  background: #ffffff;
+  text-align: center;
+}
+
+.scheme-directory-message h3 {
+  color: #174c38;
+}
+
+.scheme-directory-error {
+  border-color: #f0d2d2;
+}
+
+@media (max-width: 700px) {
+  .scheme-directory {
+    padding: 25px 5%;
+  }
+
+  .scheme-directory-controls {
+    flex-direction: column;
+  }
+
+  .scheme-state-filter {
+    min-height: 48px;
+  }
+
+  .scheme-directory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scheme-verification-notice {
+    padding: 15px;
+  }
+}

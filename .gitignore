@@ -16,3 +16,18 @@ __pycache__/
 
 # VS Code
 .vscode/
+# SevaConnect data collection: generated and temporary files
+data_collection/downloads/
+data_collection/extracted/
+data_collection/backups/
+data_collection/karnataka_json_backup/
+data_collection/**/*.txt
+
+# Temporary backup files
+*.bak
+*.backup*
+data_collection/extract_scheme_data_backup.py
+
+# Frontend temporary backup copies
+frontend/src/**/*.backup*
+frontend/src/**/*.bak

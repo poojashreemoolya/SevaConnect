@@ -1,0 +1,23 @@
+﻿scheme_name,source_file,json_file,description_found,benefits_count,eligibility_count,exclusions_count,application_items_count,documents_count,faqs_count,sources_found,status
+Airavata Scheme,airavata copy_2e47841a.txt,airavata copy_2e47841a.json,True,2,9,3,13,1,5,True,extracted
+Bhagyalaxmi Scheme,bys_fd25cb38.txt,bys_fd25cb38.json,True,8,1,0,1,1,13,True,extracted
+Direct Loans For Business Enterprise,dlbe copy_a5423ab5.txt,dlbe copy_a5423ab5.json,True,3,1,11,0,4,1,False,extracted
+Ganga Kalyana Scheme,gks_0a34cd23.txt,gks_0a34cd23.json,True,7,8,0,5,1,5,True,extracted
+Incentive For The Devadasi Children's Marriage,idcm_2dc82ca5.txt,idcm_2dc82ca5.json,True,5,2,0,6,13,1,False,extracted
+Incentive For The Simple Marriage,iftsm_732f4101.txt,iftsm_732f4101.json,True,2,2,6,11,1,12,True,extracted
+Incentive For The SC Widow Remarriage,iscwr_8cd13d26.txt,iscwr_8cd13d26.json,True,2,1,0,6,1,10,True,extracted
+Krushy Aranya Protsaha Yojane,kapy(1)_91b07267.txt,kapy(1)_91b07267.json,True,1,2,1,4,1,13,True,extracted
+Krushy Aranya Protsaha Yojane,karpy_4edba104.txt,karpy_4edba104.json,True,4,1,1,4,2,12,True,extracted
+Madilu Kit,madilu_48bbcbe3.txt,madilu_48bbcbe3.json,True,1,1,8,0,0,1,False,extracted
+Nekar Samman Yojana,nsy_3e5e7864.txt,nsy_3e5e7864.json,True,1,3,0,1,1,7,True,extracted
+Prabhuddha Overseas Scholarship,pdos copy_617e0d9f.txt,pdos copy_617e0d9f.json,True,1,1,2,6,1,12,True,extracted
+Prerana (Micro Credit Finance) Scheme,prerana copy_c043b773.txt,prerana copy_c043b773.json,True,1,6,1,14,0,1,False,extracted
+Samruddhi Scheme,samruddhischeme_d7bb18cc.txt,samruddhischeme_d7bb18cc.json,True,1,8,1,13,6,1,False,extracted
+Self Employment Scheme,ses_90b853d7.txt,ses_90b853d7.json,True,2,2,1,1,1,14,True,extracted
+Stipend To Law Graduates,slg_2e0f2f7d.txt,slg_2e0f2f7d.json,True,1,2,0,6,0,1,False,extracted
+Shrama Shakthi Scheme,sss(1)_c2f04b51.txt,sss(1)_c2f04b51.json,True,2,2,1,4,1,12,True,extracted
+Subsidy Scheme For Purchase Of Taxi / Goods Vehicle / Passenger Autorickshaw,subsidy-scheme-for-taxi_f768afea.txt,subsidy-scheme-for-taxi_f768afea.json,True,1,2,1,4,1,7,True,extracted
+Thayi Bhagya Scheme,thayi-bhagya_4370c2c0.txt,thayi-bhagya_4370c2c0.json,True,2,6,1,1,1,9,False,extracted
+Unnati Scheme,unnati_1a2b141b.txt,unnati_1a2b141b.json,True,2,11,5,0,0,1,False,extracted
+Udyogini Scheme,us_e623dfc2.txt,us_e623dfc2.json,True,4,4,0,3,1,14,True,extracted
+Vidyasiri-Food and Accommodation Scholarship Scheme,vfas_629a2379.txt,vfas_629a2379.json,True,2,1,1,8,1,8,True,extracted

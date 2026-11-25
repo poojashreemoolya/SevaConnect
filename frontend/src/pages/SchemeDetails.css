@@ -1,0 +1,256 @@
+﻿.scheme-details-page {
+  min-height: 100vh;
+  padding: 35px 7%;
+  color: #263b49;
+  background: #f5f9fc;
+}
+
+.scheme-details-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.scheme-details-header {
+  margin: 35px 0 25px;
+}
+
+.scheme-details-eyebrow {
+  color: #2f7653;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.scheme-details-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0 13px;
+}
+
+.scheme-details-tags span {
+  padding: 7px 11px;
+  border-radius: 20px;
+  color: #32657a;
+  background: #eaf4f8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.scheme-details-tags .scheme-details-pending {
+  color: #80621e;
+  background: #fff4d8;
+}
+
+.scheme-details-header h1 {
+  margin: 0 0 13px;
+  color: #174c38;
+  font-size: clamp(29px, 4vw, 42px);
+  line-height: 1.2;
+}
+
+.scheme-details-description {
+  max-width: 800px;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.scheme-details-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 25px 0;
+  padding: 20px;
+  border: 1px solid #eadfbd;
+  border-radius: 12px;
+  color: #66552d;
+  background: #fffaf0;
+}
+
+.scheme-details-warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.scheme-details-warning strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.scheme-details-warning p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.scheme-details-content {
+  display: grid;
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.scheme-detail-section {
+  padding: 23px 25px;
+  border: 1px solid #e1ebf0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.scheme-detail-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  color: #174c38;
+  font-size: 19px;
+}
+
+.scheme-detail-section h2 svg {
+  color: #2f7653;
+}
+
+.scheme-detail-section ul {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding-left: 21px;
+}
+
+.scheme-detail-section li,
+.scheme-detail-section > p {
+  color: #5d6f7d;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.scheme-exclusions-section {
+  border-color: #eadfbd;
+}
+
+.scheme-section-caution {
+  margin: -5px 0 15px;
+  color: #80621e !important;
+  font-size: 13px !important;
+}
+
+.scheme-faq-list {
+  display: grid;
+  gap: 13px;
+}
+
+.scheme-faq-item {
+  padding: 15px;
+  border-radius: 9px;
+  background: #f5f9fc;
+}
+
+.scheme-faq-item h3 {
+  margin: 0 0 7px;
+  color: #174c38;
+  font-size: 15px;
+}
+
+.scheme-faq-item p {
+  margin: 0;
+  color: #5d6f7d;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.scheme-source-warning {
+  border-color: #eadfbd;
+  background: #fffdf7;
+}
+
+.scheme-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #087b62;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.scheme-sources a:hover {
+  text-decoration: underline;
+}
+
+.scheme-source-reference {
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.scheme-details-message {
+  margin-top: 35px;
+  padding: 30px;
+  border: 1px solid #e1ebf0;
+  border-radius: 12px;
+  color: #64748b;
+  background: #ffffff;
+  text-align: center;
+}
+
+.scheme-details-error h2 {
+  color: #174c38;
+}
+
+.scheme-details-error a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #087b62;
+  font-weight: 700;
+}
+
+.scheme-details-footer-note {
+  margin: 25px 0 10px;
+  padding: 17px;
+  border-radius: 10px;
+  color: #64748b;
+  background: #eaf4f8;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .scheme-details-page {
+    padding: 25px 5%;
+  }
+
+  .scheme-detail-section {
+    padding: 19px;
+  }
+
+  .scheme-details-warning {
+    padding: 15px;
+  }
+}
+
+.go-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 17px;
+  margin-bottom: 15px;
+  border: 1px solid #174c38;
+  border-radius: 9px;
+  color: #ffffff;
+  background: #174c38;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(23, 76, 56, 0.12);
+  transition: all 0.2s ease;
+}
+
+.go-back-button:hover {
+  background: #2f7653;
+  border-color: #2f7653;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(23, 76, 56, 0.18);
+}
+

@@ -1,7 +1,7 @@
 import "./LocalInfo.css";
 
 import { useEffect, useState } from "react";
-import { getOffices } from "../services/officeAPI";
+import { getOffices } from "../services/api";
 import OfficeCard from "../components/OfficeCard";
 
 const TALUKS = [

@@ -1,0 +1,104 @@
+{
+    "scheme_name": "Subsidy Scheme For Purchase Of Taxi / Goods Vehicle / Passenger Autorickshaw",
+    "state": "Karnataka",
+    "description": "This Scheme is implemented by the Karnataka Minorities Development Corporation Limited in collaboration with nationalized / Scheduled banks. Those beneficiaries who are sanctioned/approved for loans from the Banks for the purchase of Passenger Autorickshaws / Goods Vehicle / Taxi will be provided a subsidy of 33% of the value of the vehicle or a maximum subsidy of Rs. 2.5 Lakhs. The vehicle subsidized through KMDC shall be displayed on the vehicle as \"Subsidized by KMDC\". Women will be given priority in this scheme. The vehicle purchased under this scheme should not be sold to others during the tenure of the loan. If any insurance payment is claimed, the insurance payment details should be shared with the corporation. The beneficiaries will be selected by a Selection Panel. The District Manager should certify the \"photo of the beneficiary along with the subsidized vehicleâ€ in the file.",
+    "benefits": [
+        "A subsidy of 33% of the vehicle value, up to a maximum of Rs. 2,50,000, is provided to eligible beneficiaries for purchasing an auto rickshaw, taxi or goods vehicle.",
+        "Women are given priority under the scheme.",
+        "The source states that the vehicle must display the wording 'Subsidized by KMDC'.",
+        "The vehicle purchased under the scheme should not be sold during the loan tenure."
+    ],
+    "eligibility": [
+        "The applicant must belong to a State Religious Minority Community.",
+        "The applicant must be a permanent resident of Karnataka.",
+        "The applicant must be between 18 and 55 years of age.",
+        "Family income from all sources must be within Rs. 4.50 lakh per annum.",
+        "No member of the applicant's family should be an employee of the State or Central Government or a Government Public Sector Unit.",
+        "The applicant must possess a relevant driving licence issued by the Regional Transport Authority.",
+        "The applicant or their family members should not have availed a vehicle loan under any State Government scheme.",
+        "The applicant must not be a loan defaulter with KMDC."
+    ],
+    "exclusions": [
+        "Applicants are excluded if a member of their family is an employee of the State Government, Central Government or a Government Public Sector Unit.",
+        "Applicants are excluded if they or their family members have already availed a vehicle loan under a State Government scheme."
+    ],
+    "application_process": [
+        {
+            "step_number": 1,
+            "title": "",
+            "description": "Visit the official website and fill out the application form."
+        },
+        {
+            "step_number": 2,
+            "title": "",
+            "description": "Print the application form."
+        },
+        {
+            "step_number": 3,
+            "title": "",
+            "description": "Submit the application form along with the relevant documents to the Selection Panel of the concerned district."
+        },
+        {
+            "step_number": 4,
+            "title": "",
+            "description": "After approval by the Selection Panel, the subsidy will be transferred to the beneficiary's bank account."
+        }
+    ],
+    "documents_required": [
+        "Online application",
+        "Two latest passport-size photographs of the beneficiary",
+        "Caste and income certificate",
+        "Aadhaar card copy",
+        "Driving licence copy",
+        "Affidavit confirming non-availment of a vehicle loan under a State Government scheme",
+        "Affidavit confirming that the vehicle will not be transferred during the loan period",
+        "Copy of bank passbook",
+        "Copy of vehicle quotation",
+        "Self-declaration form"
+    ],
+    "faqs": [
+        {
+            "question": "Who are the beneficiaries?",
+            "answer": "People belonging to the State Religious Minority Community."
+        },
+        {
+            "question": "What amount is given as a subsidy?",
+            "answer": "A subsidy of 33% of the vehicle value, up to a maximum of Rs. 2,50,000."
+        },
+        {
+            "question": "What type of vehicle can be purchased?",
+            "answer": "Passenger auto rickshaw, taxi or goods vehicle."
+        },
+        {
+            "question": "Is there a provision of loan associated with this scheme?",
+            "answer": "The source answers no. However, its description also refers to bank-sanctioned loans. This point needs official verification."
+        },
+        {
+            "question": "Will women be given priority?",
+            "answer": "Yes."
+        },
+        {
+            "question": "Who should apply?",
+            "answer": "Residents of Karnataka belonging to the State Religious Minority Community, subject to the eligibility conditions."
+        },
+        {
+            "question": "What is the minimum and maximum age?",
+            "answer": "The age limit is between 18 and 55 years."
+        }
+    ],
+    "sources_and_references": "Guidelines",
+    "source_file": "subsidy-scheme-for-taxi_f768afea.txt",
+    "source_dataset": "shrijayan/gov_myscheme",
+    "verification_status": "pending_official_verification",
+    "official_source_url": null,
+    "extraction_warnings": [
+        "Sources And References heading not detected"
+    ],
+    "cleaning_warnings": [
+        "Sources And References heading not detected",
+        "No documents extracted",
+        "FAQ questions need manual review",
+        "No usable source reference extracted"
+    ],
+    "manual_review_note": "Sections recovered from the original TXT file. The source contains a possible inconsistency about bank loans that requires official verification."
+}

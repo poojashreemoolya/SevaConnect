@@ -65,3 +65,35 @@ ON announcements(status);
 
 CREATE INDEX IF NOT EXISTS idx_announcements_date
 ON announcements(published_date);
+
+
+-- 4. Government Schemes
+CREATE TABLE IF NOT EXISTS schemes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    scheme_name TEXT NOT NULL,
+    state TEXT,
+    description TEXT,
+    benefits TEXT DEFAULT '[]',
+    eligibility TEXT DEFAULT '[]',
+    exclusions TEXT DEFAULT '[]',
+    application_process TEXT DEFAULT '[]',
+    documents_required TEXT DEFAULT '[]',
+    faqs TEXT DEFAULT '[]',
+    sources_and_references TEXT,
+    source_file TEXT NOT NULL UNIQUE,
+    source_dataset TEXT,
+    verification_status TEXT DEFAULT 'pending_official_verification',
+    official_source_url TEXT,
+    extraction_warnings TEXT DEFAULT '[]',
+    cleaning_warnings TEXT DEFAULT '[]',
+    manual_review_note TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_schemes_name
+ON schemes(scheme_name);
+
+CREATE INDEX IF NOT EXISTS idx_schemes_state
+ON schemes(state);
+
+CREATE INDEX IF NOT EXISTS idx_schemes_verification
+ON schemes(verification_status);

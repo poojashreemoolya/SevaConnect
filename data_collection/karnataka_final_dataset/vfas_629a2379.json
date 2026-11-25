@@ -1,0 +1,124 @@
+{
+    "scheme_name": "Vidyasiri-Food and Accommodation Scholarship Scheme",
+    "state": "Karnataka",
+    "description": "Vidyasiri-Food and Accommodation Scholarship Scheme (VFAS) is specifically designed for students from backward classes pursuing post-matric courses in government, local, aided, and recognized private institutions affiliated with statutory universities in Karnataka. The scheme requires students to link their Aadhaar number to their bank account. To be eligible for the scheme, students must be citizens of India and permanent residents of Karnataka. They should belong to backward classes listed by the Government of India or the State Government. Students who have not secured admission in any departmental or government-funded student hostel and are studying in post-matric courses are eligible to apply. The scheme provides a monthly stipend of Rs. 1,500 for 10 months, totaling Rs. 15,000 per annum, which is directly credited to the students' bank accounts. The income of the student's family should fall within specific limits based on the category they belong to. The eligibility criteria also include minimum marks required in the previous year's annual examination for fresh and renewal students.",
+    "benefits": [
+        "Financial assistance for food and accommodation expenses.",
+        "Monthly stipend of Rs. 1,500 for 10 months per academic year.",
+        "Support for students belonging to backward classes.",
+        "Direct crediting of funds to the students' bank accounts.",
+        "Promotes access to higher education for eligible students.",
+        "Encourages academic performance through the eligibility criteria.",
+        "Reduces the financial burden on students pursuing post-matric courses."
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen and permanent resident of Karnataka.",
+        "Applicant must belong to a backward class listed by the Government of India or Karnataka State Government.",
+        "Applicant must be pursuing a post-matric course in a government, local, aided or recognized private institution affiliated with a statutory university in Karnataka.",
+        "Applicant must not have secured admission to a departmental or government-funded student hostel.",
+        "Family income must be within the applicable category-wise limit. The original source does not specify the actual income limits.",
+        "Fresh Category-1 students must have secured at least 40% marks in the previous year's annual examination.",
+        "Fresh Category-2A, 3A and 3B students must have secured at least 50% marks in the previous year's annual examination.",
+        "Renewal Category-1 students must have secured at least 50% marks.",
+        "Renewal Category-2A, 3A and 3B students must have secured at least 60% marks.",
+        "The source specifies a minimum attendance requirement of 75%.",
+        "Only two male members from the same family are eligible; the source states that this restriction does not apply to girls."
+    ],
+    "exclusions": [
+        "Students attending an equivalent course more than once are not eligible.",
+        "Students practicing medicine during postgraduate medical courses are not eligible.",
+        "Students who have changed courses more than once are not eligible."
+    ],
+    "application_process": [
+        {
+            "step_number": 1,
+            "title": "",
+            "description": "Online Application Visit the official website or portal designated for the scholarship scheme. Fill out the application form online through the SSP (Student Scholarship Portal) software. Provide accurate personal and academic details as required in the application form. Upload the necessary documents, such as Aadhaar card, bank account details, caste certificate, income certificate, and previous year's marks card"
+        },
+        {
+            "step_number": 2,
+            "title": "",
+            "description": "Submission of Hard Copies to College After completing the online application, take a printout of the filled application form. Gather all the required documents as specified in the application process. Submit the hard copies of the application form and supporting documents to your respective college"
+        },
+        {
+            "step_number": 3,
+            "title": "",
+            "description": "Review by College Principals and Inspection Officers College principals and inspection officers will review the application and documents submitted by the student. They will verify the information provided and ensure that all required documents are in order"
+        },
+        {
+            "step_number": 4,
+            "title": "",
+            "description": "Confirmation and Verification by Taluk Backward Classes Welfare Officer The application and documents will be further reviewed and verified by the Taluk Backward Classes Welfare Officer. The officer will confirm the details provided and verify the eligibility of the student"
+        },
+        {
+            "step_number": 5,
+            "title": "",
+            "description": "Confirmation by District Backward Classes Welfare Officer The District Backward Classes Welfare Officer will check the information provided by the Taluk Welfare Officer. They will ensure the compliance of the application with the scheme's guidelines and regulations"
+        },
+        {
+            "step_number": 6,
+            "title": "",
+            "description": "Attendance Verification The college principal will provide information about the selected student's attendance, confirming that it meets the minimum requirement of 75%. This attendance information will be uploaded by the Taluk Backward Classes Welfare Officer through the online portal"
+        },
+        {
+            "step_number": 7,
+            "title": "",
+            "description": "Approval and Grant Allocation Based on the respective year's budget, the qualified students will be approved at the taluk level for the Vidyasiri-Food and Accommodation Scholarship. Grants will be allocated according to category-wise reservations and the Merit cum Means criteria"
+        },
+        {
+            "step_number": 8,
+            "title": "",
+            "description": "Payment to Students' Bank Accounts The sanctioned scholarship amount will be directly transferred to the students' bank accounts through the Treasury-2 software"
+        }
+    ],
+    "documents_required": [
+        "Aadhaar card",
+        "Bank account details, including account number and IFSC code",
+        "Caste certificate",
+        "Income certificate",
+        "Previous year's marks card",
+        "Medical certificate, if applicable"
+    ],
+    "faqs": [
+        {
+            "question": "What is the Vidyasiri-Food and Accommodation Scholarship Scheme?",
+            "answer": "Vidyasiri-Food and Accommodation Scholarship Scheme is a government initiative in Karnataka that provides financial assistance to students belonging to backward classes pursuing post-matric courses to support their food and accommodation expenses"
+        },
+        {
+            "question": "Who is eligible for this scholarship?",
+            "answer": "Students who are citizens of India, permanent residents of Karnataka, and belong to backward classes listed by the Government of India or the State Government are eligible. They must be pursuing post-matric courses in recognized institutions and have not secured admission in any departmental or government-funded student hostel"
+        },
+        {
+            "question": "How much stipend is provided under this scheme?",
+            "answer": "Eligible students receive a monthly stipend of Rs. 1,500 for a period of 10 months, amounting to a total of Rs. 15,000 per academic year"
+        },
+        {
+            "question": "How are the grants allocated under this scheme?",
+            "answer": "The grants are allocated based on category-wise reservations, with a certain percentage allocated to each category: Category-1 (15%), Category-2A (53%), Category-3A (14%), and Category-3B (18%)"
+        },
+        {
+            "question": "How can I apply for the Vidyasiri-Food and Accommodation Scholarship Scheme?",
+            "answer": "The application process is online. You need to submit your application through the SSP software and also submit the required documents to your college"
+        },
+        {
+            "question": "What are the eligibility criteria for fresh and renewal students?",
+            "answer": "Fresh students from Category-1 must have secured a minimum of 40% marks in the previous year's annual examination, while those from Category-2A, 3A, and 3B must have secured a minimum of 50% marks. For renewal students, the minimum marks required are 50% for Category-1 and 60% for Category-2A, 3A, and 3B"
+        },
+        {
+            "question": "Can I apply if I have changed courses more than once?",
+            "answer": "No, students who have changed courses more than once are not eligible for this scheme"
+        },
+        {
+            "question": "Can male students from the same family apply?",
+            "answer": "Only two male members from the same family are eligible for the scheme, except for girls who are not subject to this restriction"
+        }
+    ],
+    "sources_and_references": "Official Website",
+    "source_file": "vfas_629a2379.txt",
+    "source_dataset": "shrijayan/gov_myscheme",
+    "verification_status": "pending_official_verification",
+    "official_source_url": null,
+    "extraction_warnings": [],
+    "cleaning_warnings": [],
+    "manual_review_note": "Corrected using the original extracted source. Income limits are unspecified in that source; pending current official verification."
+}
