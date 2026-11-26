@@ -13,9 +13,12 @@ SCHEMA_PATH = DATABASE_DIR / "schema.sql"
 
 
 def get_db_connection():
-    """Create and return a SQLite database connection."""
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
+
+    # Enable foreign-key enforcement for this connection
+    connection.execute("PRAGMA foreign_keys = ON")
+
     return connection
 
 
