@@ -7,6 +7,7 @@ from routes.services import services_bp
 from routes.offices import offices_bp
 from routes.announcements import announcements_bp
 from routes.schemes import schemes_bp
+from routes.chatbot import chatbot_bp
 
 
 # Create Flask application
@@ -18,6 +19,7 @@ app.register_blueprint(services_bp)
 app.register_blueprint(offices_bp)
 app.register_blueprint(announcements_bp)
 app.register_blueprint(schemes_bp)
+app.register_blueprint(chatbot_bp)
 
 
 # Initialize SQLite database
